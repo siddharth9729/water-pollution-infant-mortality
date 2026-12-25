@@ -1,37 +1,44 @@
-Global Water Pollution and Infant Mortality Analysis
-Project Overview
-This project investigates the relationship between environmental water quality and public health outcomes across 3,000 global regions. The analysis explores whether lead contamination in water sources is the primary driver of infant mortality, or if other variables, such as healthcare access, exert a more significant influence on survival rates.
+# Global Water Pollution and Infant Mortality Analysis
 
-Analytical Objectives
-This capstone project focuses on bridging data science methodology with data-driven storytelling:
+Exploratory analysis of water quality and public health data across 3,000 global regions. The project looks at whether lead contamination in water is the main driver of infant mortality, or whether socio-economic factors like healthcare access matter more.
 
-Data Pipeline (FINAL_PROJECT_2.ipynb): Utilized Python (Pandas) to clean and standardize a comprehensive dataset. This included repairing inconsistent column naming conventions and imputing missing values for water treatment methods.
+## Data
 
-Statistical Validation: Conducted correlation analysis to test the hypothesis that lead concentration is the leading indicator of infant mortality.
+- `water_pollution_disease.csv` - raw dataset with water quality indicators and public health outcomes for 3,000 regions
+- `cleaned_water_pollution_data.csv` - cleaned dataset saved by the notebook
 
-Visual Narrative (WATER POLLUTION 001_2.pbix): Developed a multi-stage dashboard in Power BI to communicate the debunking of initial assumptions and the identification of the primary variable driving survival trends.
+## What the notebook does
 
-Tech Stack
-Programming Language: Python
+- Cleans the data: standardizes inconsistent column names and handles missing values in water treatment fields
+- Plots the distribution of lead concentration, lead concentration vs infant mortality, and a correlation heatmap of the numeric columns
+- Compares lead concentration and infant mortality by year, and healthcare access index vs infant mortality
+- Exports the cleaned dataset
 
-Data Manipulation: Pandas, NumPy
+## Findings
 
-Statistical Analysis: Seaborn, Matplotlib
+- Most regions exceed the WHO safe limit of 10 µg/L for lead in water
+- Lead concentration has near-zero correlation with infant mortality
+- Healthcare Access Index has a strong inverse correlation with infant mortality
+- In the regions studied, healthcare access is a stronger predictor of infant survival than lead levels in water
 
-Business Intelligence: Power BI (DAX, Visual Modeling, Trendline Analysis)
+## Files
 
-Research Findings
-Toxicity Baseline: The majority of analyzed regions consistently exceed the World Health Organization safe limit of 10 µg/L for lead in water.
+- `FINAL_PROJECT.ipynb` - data cleaning, EDA and correlation analysis
+- `Infant_Mortality_Presentation.pptx` - presentation summary
+- `water_pollution_disease.csv` - raw data
+- `cleaned_water_pollution_data.csv` - cleaned data
 
-Data Paradox: Statistical modeling demonstrated a near-zero correlation between lead levels and infant mortality, indicating that pollution is not the sole driver of health outcomes.
+The capstone also had a Power BI dashboard, which is not in this repo.
 
-The Hidden Variable: Trendline analysis revealed a strong inverse correlation between the Healthcare Access Index and Infant Mortality.
+## How to run
 
-Conclusion: Medical infrastructure and healthcare access have historically outweighed the impacts of persistent water toxicity in the regions studied.
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook FINAL_PROJECT.ipynb
+```
 
-Repository Structure
-FINAL_PROJECT_2.ipynb: Python notebook containing data preprocessing, cleaning, and exploratory statistical analysis.
+## Author
 
-WATER POLLUTION 001_2.pbix: Power BI project file containing the dashboard and visual narrative components.
-
-data/: The raw dataset used for this project.
+Siddharth Singh
+- Kaggle: https://www.kaggle.com/siddharthsingh431
+- LinkedIn: https://www.linkedin.com/in/siddharthsinghworkk
