@@ -1,10 +1,10 @@
 # Global Water Pollution and Infant Mortality Analysis
 
-Exploratory analysis of water quality and public health data across 3,000 global regions. The project looks at whether lead contamination in water is the main driver of infant mortality, or whether socio-economic factors like healthcare access matter more.
+Exploratory analysis of water quality and public health data across 3,000 region-year records (10 countries, 25 years, 2000–2024). The project looks at whether lead contamination in water is the main driver of infant mortality, or whether socio-economic factors like healthcare access matter more.
 
 ## Data
 
-- `water_pollution_disease.csv` - raw dataset with water quality indicators and public health outcomes for 3,000 regions
+- `water_pollution_disease.csv` - raw dataset with water quality indicators and public health outcomes for 3,000 region-year records
 - `cleaned_water_pollution_data.csv` - cleaned dataset saved by the notebook
 
 ## What the notebook does
@@ -16,10 +16,12 @@ Exploratory analysis of water quality and public health data across 3,000 global
 
 ## Findings
 
-- Most regions exceed the WHO safe limit of 10 µg/L for lead in water
-- Lead concentration has near-zero correlation with infant mortality
-- Healthcare Access Index has a strong inverse correlation with infant mortality
-- In the regions studied, healthcare access is a stronger predictor of infant survival than lead levels in water
+- Mean lead concentration is 10.05 µg/L, right at the WHO guideline of 10 µg/L; 50.4% of records exceed it
+- Lead concentration has essentially no linear correlation with infant mortality (Pearson r = -0.01)
+- Across all 18 numeric variables tested against infant mortality, none showed a strong correlation — the largest absolute correlation is 0.04 (nitrate level), and the healthcare access index is also close to zero (r = +0.02)
+- Main result: this is a null finding — in this dataset, no single water-quality or socio-economic variable explains infant mortality on its own
+
+Note: a few chart titles in the original notebook overstate the healthcare-access relationship; the correlation computed on the full dataset is close to zero (r = +0.02).
 
 ## Files
 
